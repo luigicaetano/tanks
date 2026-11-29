@@ -1,0 +1,1 @@
+export function makeProjectile(tank,angle,settings){const x=tank.x+Math.cos(angle)*23,y=tank.y+Math.sin(angle)*23;return {x,y,px:x,py:y,vx:Math.cos(angle)*settings.projectileSpeed,vy:Math.sin(angle)*settings.projectileSpeed,owner:tank.id,bounces:0,life:settings.projectileLife};}

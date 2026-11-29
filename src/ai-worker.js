@@ -1,0 +1,2 @@
+let decide;
+self.onmessage=async({data})=>{if(data.type==='init'){try{({decide}=await import(data.url));self.postMessage({type:'ready'})}catch(e){self.postMessage({type:'error',message:String(e)})}return}if(data.type==='decide'&&decide){try{const result=decide(data.state);self.postMessage({type:'decision',seq:data.seq,decision:result})}catch(e){self.postMessage({type:'error',message:String(e)})}}};

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101411" />
+    <title>IRONCLAD — Arena de combate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar"><a class="brand" href="#"><span class="brand-mark">I</span><span>IRONCLAD<span class="brand-sub">COMBAT SYSTEMS</span></span></a><div class="system-status"><span class="live-dot"></span> SIMULAÇÃO LOCAL <span class="status-divider">/</span> BUILD 01.04</div><div class="top-right">ARENA AUTÔNOMA <span class="version">v1.0</span></div></header>
+      <main>
+        <section class="heading-row"><div><p class="eyebrow">PROTOCOLO DE COMBATE <span>·</span> SIMULAÇÃO 4 TANQUES</p><h1>LAST TANK <em>STANDING</em></h1></div><div class="match-code"><span>PARTIDA</span><strong id="match-id">—</strong></div></section>
+        <section class="battle-layout" aria-label="Painel de combate">
+          <div class="arena-column"><div class="arena-toolbar"><div class="arena-name"><span class="crosshair">⌖</span> SETOR <strong>DELTA-04</strong><span class="toolbar-sep">|</span> <span id="arena-state">AGUARDANDO OPERAÇÃO</span></div><div class="arena-meta"><span><i class="legend-dot wall-dot"></i>CONCRETO</span><span><i class="legend-dot projectile-dot"></i>MUNIÇÃO</span></div></div>
+            <div class="arena-frame"><canvas id="game-canvas" width="960" height="640" aria-label="Arena de batalha vista de cima"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-kicker">SIMULAÇÃO PRONTA</span><h2>INICIE O<br />CONFRONTO</h2><p>Quatro unidades. Uma arena.<br />Apenas uma sairá intacta.</p><button class="primary-button" id="start-button"><span>▶</span> INICIAR PARTIDA</button></div></div></div>
+            <div class="arena-footer"><span><b class="key-hint">●</b> QUATRO UNIDADES ATIVAS</span><span>MAPA SIMÉTRICO <b>·</b> RICOCHETES ATIVOS</span><span id="projectile-count">PROJÉTEIS <b>00</b></span></div>
+            <div class="control-strip"><div class="transport"><button id="pause-button" class="control-button" aria-label="Pausar partida" title="Pausar">Ⅱ <span>PAUSAR</span></button><button id="reset-button" class="control-button" title="Reiniciar partida">↻ <span>REINICIAR</span></button></div><div class="speed-control"><span>VELOCIDADE</span><div class="segmented" role="group" aria-label="Velocidade da simulação"><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div></div><div class="clock"><span>TEMPO DE COMBATE</span><strong id="timer">00:00</strong></div></div>
+          </div>
+          <aside class="sidebar"><div class="side-heading"><div><p class="eyebrow">UNIDADES</p><h2>COMBATENTES <span>04</span></h2></div><span class="side-icon">⌘</span></div><div class="tank-list" id="tank-list"></div><div class="side-section"><div class="section-heading"><span>REGISTRO DE ELIMINAÇÕES</span><span id="kill-total">00</span></div><ol id="kill-feed" class="kill-feed"><li class="feed-empty">Aguardando primeiro contato<span>—</span></li></ol></div><div class="side-bottom"><span class="pulse-ring"></span><div><strong>SISTEMAS OPERACIONAIS</strong><small>IA ISOLADA · FÍSICA DETERMINÍSTICA</small></div></div></aside>
+        </section>
+      </main><footer class="page-footer"><span>IRONCLAD AUTONOMOUS BATTLE SIMULATOR</span><span>SEM BACKEND <b>·</b> EXECUÇÃO LOCAL NO NAVEGADOR</span></footer>
+    </div><script type="module" src="/src/main.js"></script>
+  </body>
+</html>
